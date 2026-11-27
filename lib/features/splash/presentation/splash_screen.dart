@@ -160,7 +160,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
                 ),
 
-                const Spacer(flex: 2),
+                const Spacer(flex: 4),
 
                 // "Get Started" Button
                 Padding(
