@@ -16,4 +16,11 @@ class AppColors {
 
   static const Color border = Color(0xFFE2E8F0);
   static const Color error = Color(0xFFDC2626);
+
+  // Splash & Dark Theme
+  static const Color splashBgTop = Color(0xFF0C0915);
+  static const Color splashBgBottom = Color(0xFF08060F);
+  static const Color splashTextSubtitle = Color(0xFF9CA3AF);
+  static const Color splashWaveDark = Color(0xFF3B1266);
+  static const Color splashWaveLight = Color(0xFF7E22CE);
 }

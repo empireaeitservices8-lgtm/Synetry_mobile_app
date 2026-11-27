@@ -13,24 +13,6 @@ class WelcomeScreen extends StatefulWidget {
 }
 
 class _WelcomeScreenState extends State<WelcomeScreen> {
-  Timer? _navigationTimer;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _navigationTimer = Timer(const Duration(seconds: 3), () {
-      if (!mounted) return;
-      context.goNamed('welcome');
-    });
-  }
-
-  @override
-  void dispose() {
-    _navigationTimer?.cancel();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -61,11 +43,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     ),
                   ],
                 ),
-                child: const Icon(
-                  Icons.auto_awesome_rounded,
-                  color: Colors.white,
-                  size: 52,
-                ),
+                child: Image.asset("assets/images/logotemp.jpeg"),
+                // child: const Icon(
+                //   Icons.auto_awesome_rounded,
+                //   color: Colors.white,
+                //   size: 52,
+                // ),
               ),
               const SizedBox(height: 24),
               const Text(
