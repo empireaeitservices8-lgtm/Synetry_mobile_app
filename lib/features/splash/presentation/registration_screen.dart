@@ -44,7 +44,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     final now = DateTime.now();
     final firstAllowedDate = DateTime(1940);
     final lastAllowedDate = DateTime(now.year - 10, now.month, now.day);
-    final initialDate = _viewModel.model.dateOfBirth ??
+    final initialDate =
+        _viewModel.model.dateOfBirth ??
         DateTime(now.year - 20, now.month, now.day);
 
     final pickedDate = await showDatePicker(
@@ -63,9 +64,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               onSurface: Color(0xFF0F172A),
             ),
             textButtonTheme: TextButtonThemeData(
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.primary,
-              ),
+              style: TextButton.styleFrom(foregroundColor: AppColors.primary),
             ),
           ),
           child: child!,
@@ -88,7 +87,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       final success = await _viewModel.register();
       if (success && mounted) {
         // Navigate to the existing Onboarding Screen on successful registration
-        context.go(AppRouter.onboarding);
+        context.go(AppRouter.confirmPay);
       }
     }
   }
@@ -143,10 +142,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             decoration: BoxDecoration(
               color: const Color(0xFFF8FAFC),
               shape: BoxShape.circle,
-              border: Border.all(
-                color: const Color(0xFFE2E8F0),
-                width: 1,
-              ),
+              border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
             ),
             child: const Icon(
               Icons.arrow_back_ios_new_rounded,
@@ -287,7 +283,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         color: const Color(0xFF0F172A),
                       ),
                       decoration: _buildInputDecoration(
-                        hintText: 'e.g. B.Tech in Computer Science / High School',
+                        hintText:
+                            'e.g. B.Tech in Computer Science / High School',
                         prefixIcon: Icons.school_outlined,
                       ),
                       validator: _viewModel.validateQualification,
@@ -351,11 +348,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           ],
                         ),
                         child: ElevatedButton(
-                          onPressed: _viewModel.isLoading ? null : _handleRegister,
+                          onPressed: _viewModel.isLoading
+                              ? null
+                              : _handleRegister,
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.primary,
-                            disabledBackgroundColor:
-                                AppColors.primary.withValues(alpha: 0.6),
+                            disabledBackgroundColor: AppColors.primary
+                                .withValues(alpha: 0.6),
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
@@ -452,47 +451,28 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       ),
       filled: true,
       fillColor: const Color(0xFFF8FAFC),
-      prefixIcon: Icon(
-        prefixIcon,
-        size: 20,
-        color: const Color(0xFF64748B),
-      ),
+      prefixIcon: Icon(prefixIcon, size: 20, color: const Color(0xFF64748B)),
       suffixIcon: suffixIcon,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(
-          color: Color(0xFFE2E8F0),
-          width: 1,
-        ),
+        borderSide: const BorderSide(color: Color(0xFFE2E8F0), width: 1),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(
-          color: Color(0xFFE2E8F0),
-          width: 1,
-        ),
+        borderSide: const BorderSide(color: Color(0xFFE2E8F0), width: 1),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(
-          color: AppColors.primary,
-          width: 1.6,
-        ),
+        borderSide: const BorderSide(color: AppColors.primary, width: 1.6),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(
-          color: AppColors.error,
-          width: 1.2,
-        ),
+        borderSide: const BorderSide(color: AppColors.error, width: 1.2),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(
-          color: AppColors.error,
-          width: 1.6,
-        ),
+        borderSide: const BorderSide(color: AppColors.error, width: 1.6),
       ),
     );
   }

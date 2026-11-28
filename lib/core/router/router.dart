@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:synentry_app/features/assessment/presentation/assessment_report_screen.dart';
+import 'package:synentry_app/features/assessment/presentation/initial_assessment_screen.dart';
 
 import 'package:synentry_app/features/home/presentation/home_screen.dart';
+import 'package:synentry_app/features/pathway/journey_screen.dart';
 import 'package:synentry_app/features/sessions/presentation/live_sessions_screen.dart';
 import 'package:synentry_app/features/splash/presentation/onboarding_screen.dart';
 import 'package:synentry_app/features/splash/presentation/otp_verification_screen.dart';
@@ -25,6 +28,9 @@ class AppRouter {
   static const String liveSessions = '/live-sessions';
   static const String pathway = '/pathway';
   static const String confirmPay = '/payment';
+  static const String journey = '/journey';
+  static const String assessment = '/assessment';
+  static const String assessmentReport = '/assessment-report';
 
   static final GoRouter router = GoRouter(
     initialLocation: splash,
@@ -91,6 +97,26 @@ class AppRouter {
         path: confirmPay,
         name: 'payment',
         builder: (context, state) => const MembershipPaymentScreen(),
+      ),
+      GoRoute(
+        path: journey,
+        name: 'journey',
+        builder: (context, state) {
+          final category = state.extra as String?;
+          return JourneyScreen(
+            categoryTitle: category ?? 'Career & Employment',
+          );
+        },
+      ),
+      GoRoute(
+        path: assessment,
+        name: 'assessment',
+        builder: (context, state) => const InitialAssessmentScreen(),
+      ),
+      GoRoute(
+        path: assessmentReport,
+        name: 'assessmentReport',
+        builder: (context, state) => const AssessmentReportScreen(),
       ),
     ],
   );

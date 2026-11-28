@@ -1,6 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:synentry_app/core/router/router.dart';
 
 class MembershipPaymentScreen extends StatefulWidget {
   const MembershipPaymentScreen({super.key});
@@ -57,13 +59,17 @@ class _MembershipPaymentScreenState extends State<MembershipPaymentScreen> {
       'Payment completed! Verifying your membership...',
       Colors.green,
     );
+
+    // Navigate after successful payment
+    Future.delayed(const Duration(milliseconds: 800), () {
+      if (mounted) {
+        context.go(AppRouter.onboarding);
+      }
+    });
   }
 
   void _handlePaymentError() {
-    _showMessage(
-      'Payment cancelled. Please try again.',
-      Colors.red,
-    );
+    _showMessage('Payment cancelled. Please try again.', Colors.red);
   }
 
   void _showMessage(String message, Color color) {
@@ -608,8 +614,9 @@ class _DummyRazorpaySheetState extends State<_DummyRazorpaySheet> {
                     methods[index]['label']! as String,
                     style: TextStyle(
                       fontSize: 12,
-                      fontWeight:
-                          isSelected ? FontWeight.w600 : FontWeight.w400,
+                      fontWeight: isSelected
+                          ? FontWeight.w600
+                          : FontWeight.w400,
                       color: isSelected
                           ? const Color(0xFF072654)
                           : Colors.grey.shade500,
@@ -743,10 +750,7 @@ class _DummyRazorpaySheetState extends State<_DummyRazorpaySheet> {
                 children: [
                   const Text(
                     'Expiry',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
                   ),
                   const SizedBox(height: 8),
                   TextField(
@@ -786,10 +790,7 @@ class _DummyRazorpaySheetState extends State<_DummyRazorpaySheet> {
                 children: [
                   const Text(
                     'CVV',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
                   ),
                   const SizedBox(height: 8),
                   TextField(
@@ -878,10 +879,7 @@ class _DummyRazorpaySheetState extends State<_DummyRazorpaySheet> {
                     ),
                   ),
                   const SizedBox(width: 14),
-                  Text(
-                    bank['name']!,
-                    style: const TextStyle(fontSize: 14),
-                  ),
+                  Text(bank['name']!, style: const TextStyle(fontSize: 14)),
                   const Spacer(),
                   Icon(
                     Icons.chevron_right,
@@ -906,9 +904,8 @@ class _DummyRazorpaySheetState extends State<_DummyRazorpaySheet> {
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFF072654),
           foregroundColor: Colors.white,
-          disabledBackgroundColor: const Color(0xFF072654).withValues(
-            alpha: 0.6,
-          ),
+          disabledBackgroundColor: const Color(0xFF072654)
+              .withValues(alpha: 0.6),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
