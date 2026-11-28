@@ -171,7 +171,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     child: ElevatedButton(
                       onPressed: () {
                         if (context.mounted) {
-                          context.goNamed('welcome');
+                          context.goNamed('pathway');
                         }
                       },
                       style: ElevatedButton.styleFrom(
@@ -201,7 +201,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 GestureDetector(
                   onTap: () {
                     if (context.mounted) {
-                      context.goNamed('welcome');
+                      context.goNamed('pathway');
                     }
                   },
                   behavior: HitTestBehavior.opaque,
