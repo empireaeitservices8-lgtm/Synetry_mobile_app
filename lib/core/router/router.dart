@@ -1,4 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
+import 'package:synentry_app/features/splash/presentation/onboarding_screen.dart';
+import 'package:synentry_app/features/splash/presentation/otp_verification_screen.dart';
+import 'package:synentry_app/features/splash/presentation/phone_login_screen.dart';
 import 'package:synentry_app/features/pathway/pathway_screen.dart';
 import 'package:synentry_app/features/pathway/payment_screen.dart';
 import 'package:synentry_app/features/splash/presentation/splash_screen.dart';
@@ -11,6 +16,7 @@ class AppRouter {
   static const String welcome = '/welcome';
   static const String phoneLogin = '/phone-login';
   static const String otpVerification = '/otp-verification';
+  static const String onboarding = '/onboarding';
   static const String pathway = '/pathway';
   static const String confirmPay = '/payment';
 
@@ -25,7 +31,45 @@ class AppRouter {
       GoRoute(
         path: welcome,
         name: 'welcome',
-        builder: (context, state) => const WelcomeScreen(),
+        pageBuilder: (context, state) {
+          return CustomTransitionPage(
+            key: state.pageKey,
+            child: const WelcomeScreen(),
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+                  return FadeTransition(opacity: animation, child: child);
+                },
+            transitionDuration: const Duration(milliseconds: 600),
+          );
+        },
+      ),
+      GoRoute(
+        path: phoneLogin,
+        name: 'phoneLogin',
+        builder: (context, state) => const PhoneLoginScreen(),
+      ),
+      GoRoute(
+        path: otpVerification,
+        name: 'otpVerification',
+        builder: (context, state) {
+          final phoneNumber = state.extra as String?;
+          return OtpVerificationScreen(phoneNumber: phoneNumber);
+        },
+      ),
+      GoRoute(
+        path: onboarding,
+        name: 'onboarding',
+        builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: pathway,
+        name: 'pathway',
+        builder: (context, state) => const ChoosePathwayScreen(),
+      ),
+      GoRoute(
+        path: confirmPay,
+        name: 'payment',
+        builder: (context, state) => const MembershipPaymentScreen(),
       ),
       GoRoute(
         path: pathway,

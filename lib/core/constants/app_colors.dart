@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class AppColors {
   AppColors._();
@@ -23,4 +23,7 @@ class AppColors {
   static const Color splashTextSubtitle = Color(0xFF9CA3AF);
   static const Color splashWaveDark = Color(0xFF3B1266);
   static const Color splashWaveLight = Color(0xFF7E22CE);
+
+  static const Color borderSubtle = Color(0xFFE2E8F0);
+  static const Color textPlaceholder = Color(0xFF94A3B8);
 }
