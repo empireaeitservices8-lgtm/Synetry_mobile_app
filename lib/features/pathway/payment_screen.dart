@@ -1,6 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:synentry_app/core/router/router.dart';
 
 class MembershipPaymentScreen extends StatefulWidget {
   const MembershipPaymentScreen({super.key});
@@ -57,6 +59,13 @@ class _MembershipPaymentScreenState extends State<MembershipPaymentScreen> {
       'Payment completed! Verifying your membership...',
       Colors.green,
     );
+
+    // Navigate to the 6-Month Journey screen after successful payment
+    Future.delayed(const Duration(milliseconds: 800), () {
+      if (mounted) {
+        context.go(AppRouter.journey);
+      }
+    });
   }
 
   void _handlePaymentError() {
