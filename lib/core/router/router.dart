@@ -3,9 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:synentry_app/features/assessment/presentation/assessment_report_screen.dart';
 import 'package:synentry_app/features/assessment/presentation/initial_assessment_screen.dart';
 import 'package:synentry_app/features/community/presentation/community_screen.dart';
+import 'package:synentry_app/features/community/presentation/story_view_screen.dart';
 
 import 'package:synentry_app/features/home/presentation/home_screen.dart';
-import 'package:synentry_app/features/pathway/journey_screen.dart';
+import 'package:synentry_app/features/journey/presentation/journey_screen.dart';
 import 'package:synentry_app/features/sessions/presentation/live_sessions_screen.dart';
 import 'package:synentry_app/features/splash/presentation/onboarding_screen.dart';
 import 'package:synentry_app/features/splash/presentation/otp_verification_screen.dart';
@@ -27,6 +28,7 @@ class AppRouter {
   static const String onboarding = '/onboarding';
   static const String home = '/home';
   static const String community = '/community';
+  static const String storyView = '/story-view';
   static const String liveSessions = '/live-sessions';
   static const String pathway = '/pathway';
   static const String confirmPay = '/payment';
@@ -89,6 +91,14 @@ class AppRouter {
         path: community,
         name: 'community',
         builder: (context, state) => const CommunityScreen(),
+      ),
+      GoRoute(
+        path: storyView,
+        name: 'storyView',
+        builder: (context, state) {
+          final index = state.extra as int?;
+          return StoryViewScreen(initialIndex: index ?? 0);
+        },
       ),
       GoRoute(
         path: liveSessions,

@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/router/router.dart';
 import '../../home/models/home_model.dart';
 import '../../home/widgets/home_bottom_nav_bar.dart';
-import '../models/community_model.dart';
 import '../viewmodels/community_viewmodel.dart';
 import '../widgets/community_filter_pills.dart';
 import '../widgets/post_card.dart';
@@ -36,6 +35,8 @@ class _CommunityScreenState extends State<CommunityScreen> {
   void _handleNavigation(HomeNavigationTab tab) {
     if (tab == HomeNavigationTab.home) {
       context.go(AppRouter.home);
+    } else if (tab == HomeNavigationTab.journey) {
+      context.go(AppRouter.journey);
     } else if (tab == HomeNavigationTab.social) {
       // Already on Community/Social
     } else {
@@ -113,11 +114,10 @@ class _CommunityScreenState extends State<CommunityScreen> {
                         StoryAvatarsRow(
                           stories: _viewModel.stories,
                           onStoryTap: (story) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text('Viewing story: ${story.name}'),
-                                duration: const Duration(seconds: 1),
-                              ),
+                            final index = _viewModel.stories.indexOf(story);
+                            context.push(
+                              AppRouter.storyView,
+                              extra: index >= 0 ? index : 0,
                             );
                           },
                         ),
