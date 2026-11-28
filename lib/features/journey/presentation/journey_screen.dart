@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:synentry_app/core/router/router.dart';
+import 'package:synentry_app/features/home/models/home_model.dart';
+import 'package:synentry_app/features/home/widgets/home_bottom_nav_bar.dart';
 
-enum StepStatus {
-  completed,
-  inProgress,
-  locked,
-}
+enum StepStatus { completed, inProgress, locked }
 
 class JourneyStepItem {
   final String title;
@@ -24,10 +22,24 @@ class JourneyStepItem {
 class JourneyScreen extends StatelessWidget {
   final String categoryTitle;
 
-  const JourneyScreen({
-    super.key,
-    this.categoryTitle = 'Career & Employment',
-  });
+  const JourneyScreen({super.key, this.categoryTitle = 'Career & Employment'});
+
+  void _handleNavigation(BuildContext context, HomeNavigationTab tab) {
+    if (tab == HomeNavigationTab.home) {
+      context.go(AppRouter.home);
+    } else if (tab == HomeNavigationTab.journey) {
+      // Already on Journey
+    } else if (tab == HomeNavigationTab.social) {
+      context.go(AppRouter.community);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('${tab.name.toUpperCase()} tab selected'),
+          duration: const Duration(seconds: 1),
+        ),
+      );
+    }
+  }
 
   static const List<JourneyStepItem> _defaultSteps = [
     JourneyStepItem(
@@ -74,64 +86,50 @@ class JourneyScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Color(0xFF1E293B),
-            size: 24,
-          ),
-          onPressed: () {
-            if (context.canPop()) {
-              context.pop();
-            }
-          },
-        ),
         centerTitle: true,
-        title: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'Your 6-Month Journey',
-              style: GoogleFonts.inter(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: const Color(0xFF0F172A),
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              categoryTitle,
-              style: GoogleFonts.inter(
-                fontSize: 13,
-                fontWeight: FontWeight.w400,
-                color: const Color(0xFF64748B),
-              ),
-            ),
-          ],
+        automaticallyImplyLeading: false,
+        title: const Text(
+          'Your Journey',
+          style: TextStyle(
+            fontFamily: 'Inter',
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+            color: Color(0xFF0F172A),
+            letterSpacing: -0.3,
+          ),
         ),
       ),
       body: SafeArea(
-        child: ListView.builder(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-          itemCount: _defaultSteps.length,
-          itemBuilder: (context, index) {
-            final step = _defaultSteps[index];
-            final isFirst = index == 0;
-            final isLast = index == _defaultSteps.length - 1;
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView.builder(
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                itemCount: _defaultSteps.length,
+                itemBuilder: (context, index) {
+                  final step = _defaultSteps[index];
+                  final isFirst = index == 0;
+                  final isLast = index == _defaultSteps.length - 1;
 
-            return InkWell(
-              onTap: () {
-                context.push(AppRouter.assessment);
-              },
-              borderRadius: BorderRadius.circular(16),
-              child: _TimelineItem(
-                step: step,
-                isFirst: isFirst,
-                isLast: isLast,
+                  return InkWell(
+                    onTap: () {
+                      context.push(AppRouter.assessment);
+                    },
+                    borderRadius: BorderRadius.circular(16),
+                    child: _TimelineItem(
+                      step: step,
+                      isFirst: isFirst,
+                      isLast: isLast,
+                    ),
+                  );
+                },
               ),
-            );
-          },
+            ),
+            HomeBottomNavBar(
+              currentTab: HomeNavigationTab.journey,
+              onTabChanged: (tab) => _handleNavigation(context, tab),
+            ),
+          ],
         ),
       ),
     );
@@ -209,11 +207,7 @@ class _TimelineItem extends StatelessWidget {
             color: _green,
             shape: BoxShape.circle,
           ),
-          child: const Icon(
-            Icons.check,
-            color: Colors.white,
-            size: 18,
-          ),
+          child: const Icon(Icons.check, color: Colors.white, size: 18),
         );
       case StepStatus.inProgress:
         return Container(
@@ -223,11 +217,7 @@ class _TimelineItem extends StatelessWidget {
             color: _purple,
             shape: BoxShape.circle,
           ),
-          child: const Icon(
-            Icons.check,
-            color: Colors.white,
-            size: 18,
-          ),
+          child: const Icon(Icons.check, color: Colors.white, size: 18),
         );
       case StepStatus.locked:
         return Container(
@@ -236,10 +226,7 @@ class _TimelineItem extends StatelessWidget {
           decoration: BoxDecoration(
             color: _inactiveCircle,
             shape: BoxShape.circle,
-            border: Border.all(
-              color: _inactiveBorder,
-              width: 1.5,
-            ),
+            border: Border.all(color: _inactiveBorder, width: 1.5),
           ),
         );
     }
@@ -266,11 +253,7 @@ class _TimelineItem extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
-                    Icons.check,
-                    color: _green,
-                    size: 15,
-                  ),
+                  const Icon(Icons.check, color: _green, size: 15),
                   const SizedBox(width: 4),
                   Text(
                     step.subtitle,
@@ -292,10 +275,7 @@ class _TimelineItem extends StatelessWidget {
           decoration: BoxDecoration(
             color: _purpleBg,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: _purpleBorder,
-              width: 1.2,
-            ),
+            border: Border.all(color: _purpleBorder, width: 1.2),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

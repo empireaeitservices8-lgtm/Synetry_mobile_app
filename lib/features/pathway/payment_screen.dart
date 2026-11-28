@@ -31,9 +31,9 @@ class _MembershipPaymentScreenState extends State<MembershipPaymentScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) => _DummyRazorpaySheet(
-        amount: membershipAmount ~/ 100,
-        merchantName: 'Nammal',
-        description: 'Nammal Membership Fee',
+        amount: membershipAmount ~/ 340,
+        merchantName: 'Synentry',
+        description: 'Synentry Membership Fee',
       ),
     );
 
@@ -561,7 +561,7 @@ class _DummyRazorpaySheetState extends State<_DummyRazorpaySheet> {
             children: [
               const SizedBox(width: 52),
               Text(
-                '₹${widget.amount}',
+                '₹${340}',
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 28,
@@ -921,7 +921,7 @@ class _DummyRazorpaySheetState extends State<_DummyRazorpaySheet> {
                 ),
               )
             : Text(
-                'Pay ₹${widget.amount}',
+                'Pay ₹${340}',
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,

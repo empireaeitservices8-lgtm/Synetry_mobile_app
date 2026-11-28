@@ -3,8 +3,8 @@ import '../models/home_model.dart';
 
 class HomeViewModel extends ChangeNotifier {
   UserModel _user = const UserModel();
-  CareerJourneyModel _journey = const CareerJourneyModel();
-  WeeklyFocusModel _weeklyFocus = const WeeklyFocusModel();
+  final CareerJourneyModel _journey = const CareerJourneyModel();
+  final WeeklyFocusModel _weeklyFocus = const WeeklyFocusModel();
   HomeNavigationTab _currentTab = HomeNavigationTab.home;
 
   final List<QuickAccessItemModel> _quickAccessItems = const [

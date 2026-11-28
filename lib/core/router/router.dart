@@ -3,11 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:synentry_app/features/assessment/presentation/assessment_report_screen.dart';
 import 'package:synentry_app/features/assessment/presentation/initial_assessment_screen.dart';
 import 'package:synentry_app/features/community/presentation/community_screen.dart';
+import 'package:synentry_app/features/community/presentation/story_view_screen.dart';
 
 import 'package:synentry_app/features/home/presentation/home_screen.dart';
-import 'package:synentry_app/features/pathway/journey_screen.dart';
-import 'package:synentry_app/features/profile/presentation/edit_profile_screen.dart';
-import 'package:synentry_app/features/profile/presentation/profile_screen.dart';
+import 'package:synentry_app/features/journey/presentation/journey_screen.dart';
 import 'package:synentry_app/features/sessions/presentation/live_sessions_screen.dart';
 import 'package:synentry_app/features/splash/presentation/onboarding_screen.dart';
 import 'package:synentry_app/features/splash/presentation/otp_verification_screen.dart';
@@ -30,8 +29,6 @@ class AppRouter {
   static const String onboarding = '/onboarding';
   static const String home = '/home';
   static const String community = '/community';
-  static const String profile = '/profile';
-  static const String editProfile = '/edit-profile';
   static const String liveSessions = '/live-sessions';
   static const String pathway = '/pathway';
   static const String confirmPay = '/payment';
@@ -97,6 +94,7 @@ class AppRouter {
         builder: (context, state) => const CommunityScreen(),
       ),
       GoRoute(
+<<<<<<< HEAD
         path: profile,
         name: 'profile',
         builder: (context, state) => const ProfileScreen(),
@@ -105,6 +103,22 @@ class AppRouter {
         path: editProfile,
         name: 'editProfile',
         builder: (context, state) => const EditProfileScreen(),
+=======
+        path: storyView,
+        name: 'storyView',
+        builder: (context, state) {
+          final index = state.extra as int?;
+          return StoryViewScreen(initialIndex: index ?? 0);
+        },
+>>>>>>> 510bea4b1dcfd32db9da42076b372c0551042785
+      ),
+      GoRoute(
+        path: storyView,
+        name: 'storyView',
+        builder: (context, state) {
+          final index = state.extra as int?;
+          return StoryViewScreen(initialIndex: index ?? 0);
+        },
       ),
       GoRoute(
         path: liveSessions,
