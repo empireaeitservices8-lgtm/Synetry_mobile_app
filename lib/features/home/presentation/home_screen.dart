@@ -123,6 +123,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           onItemTap: (title) {
                             if (title == 'Community') {
                               context.push(AppRouter.community);
+                            } else if (title == 'Tools') {
+                              context.push(AppRouter.careerToolkit);
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
@@ -148,6 +150,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       context.push(AppRouter.community);
                     } else if (tab == HomeNavigationTab.journey) {
                       context.push(AppRouter.journey);
+                    } else if (tab == HomeNavigationTab.profile) {
+                      context.push(AppRouter.profile);
                     } else {
                       _viewModel.setTab(tab);
                     }

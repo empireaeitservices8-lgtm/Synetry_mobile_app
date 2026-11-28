@@ -6,6 +6,8 @@ import 'package:synentry_app/features/community/presentation/community_screen.da
 
 import 'package:synentry_app/features/home/presentation/home_screen.dart';
 import 'package:synentry_app/features/pathway/journey_screen.dart';
+import 'package:synentry_app/features/profile/presentation/edit_profile_screen.dart';
+import 'package:synentry_app/features/profile/presentation/profile_screen.dart';
 import 'package:synentry_app/features/sessions/presentation/live_sessions_screen.dart';
 import 'package:synentry_app/features/splash/presentation/onboarding_screen.dart';
 import 'package:synentry_app/features/splash/presentation/otp_verification_screen.dart';
@@ -15,6 +17,7 @@ import 'package:synentry_app/features/pathway/pathway_screen.dart';
 import 'package:synentry_app/features/pathway/payment_screen.dart';
 import 'package:synentry_app/features/splash/presentation/splash_screen.dart';
 import 'package:synentry_app/features/splash/presentation/welcome_screen.dart';
+import 'package:synentry_app/features/toolkit/presentation/career_toolkit_screen.dart';
 
 class AppRouter {
   AppRouter._();
@@ -27,12 +30,15 @@ class AppRouter {
   static const String onboarding = '/onboarding';
   static const String home = '/home';
   static const String community = '/community';
+  static const String profile = '/profile';
+  static const String editProfile = '/edit-profile';
   static const String liveSessions = '/live-sessions';
   static const String pathway = '/pathway';
   static const String confirmPay = '/payment';
   static const String journey = '/journey';
   static const String assessment = '/assessment';
   static const String assessmentReport = '/assessment-report';
+  static const String careerToolkit = '/career-toolkit';
 
   static final GoRouter router = GoRouter(
     initialLocation: splash,
@@ -91,6 +97,16 @@ class AppRouter {
         builder: (context, state) => const CommunityScreen(),
       ),
       GoRoute(
+        path: profile,
+        name: 'profile',
+        builder: (context, state) => const ProfileScreen(),
+      ),
+      GoRoute(
+        path: editProfile,
+        name: 'editProfile',
+        builder: (context, state) => const EditProfileScreen(),
+      ),
+      GoRoute(
         path: liveSessions,
         name: 'liveSessions',
         builder: (context, state) => const LiveSessionsScreen(),
@@ -124,6 +140,11 @@ class AppRouter {
         path: assessmentReport,
         name: 'assessmentReport',
         builder: (context, state) => const AssessmentReportScreen(),
+      ),
+      GoRoute(
+        path: careerToolkit,
+        name: 'careerToolkit',
+        builder: (context, state) => const CareerToolkitScreen(),
       ),
     ],
   );

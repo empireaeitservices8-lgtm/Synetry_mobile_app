@@ -38,6 +38,10 @@ class _CommunityScreenState extends State<CommunityScreen> {
       context.go(AppRouter.home);
     } else if (tab == HomeNavigationTab.social) {
       // Already on Community/Social
+    } else if (tab == HomeNavigationTab.profile) {
+      context.push(AppRouter.profile);
+    } else if (tab == HomeNavigationTab.journey) {
+      context.push(AppRouter.journey);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
