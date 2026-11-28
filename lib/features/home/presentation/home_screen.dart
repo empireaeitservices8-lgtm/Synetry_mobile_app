@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:synentry_app/core/router/router.dart';
 
 import '../models/home_model.dart';
 import '../viewmodels/home_viewmodel.dart';
@@ -119,12 +121,16 @@ class _HomeScreenState extends State<HomeScreen> {
                         QuickAccessSection(
                           items: _viewModel.quickAccessItems,
                           onItemTap: (title) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text('$title selected'),
-                                duration: const Duration(seconds: 1),
-                              ),
-                            );
+                            if (title == 'Community') {
+                              context.push(AppRouter.community);
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text('$title selected'),
+                                  duration: const Duration(seconds: 1),
+                                ),
+                              );
+                            }
                           },
                         ),
 
@@ -137,7 +143,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 // 5. Bottom Navigation Bar (Home, Journey, Social, Profile)
                 HomeBottomNavBar(
                   currentTab: _viewModel.currentTab,
-                  onTabChanged: _viewModel.setTab,
+                  onTabChanged: (tab) {
+                    if (tab == HomeNavigationTab.social) {
+                      context.push(AppRouter.community);
+                    } else if (tab == HomeNavigationTab.journey) {
+                      context.push(AppRouter.journey);
+                    } else {
+                      _viewModel.setTab(tab);
+                    }
+                  },
                 ),
               ],
             );

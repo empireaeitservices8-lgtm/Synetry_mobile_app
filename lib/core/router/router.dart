@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:synentry_app/features/assessment/presentation/assessment_report_screen.dart';
 import 'package:synentry_app/features/assessment/presentation/initial_assessment_screen.dart';
+import 'package:synentry_app/features/community/presentation/community_screen.dart';
 
 import 'package:synentry_app/features/home/presentation/home_screen.dart';
 import 'package:synentry_app/features/pathway/journey_screen.dart';
@@ -25,6 +26,7 @@ class AppRouter {
   static const String registration = '/registration';
   static const String onboarding = '/onboarding';
   static const String home = '/home';
+  static const String community = '/community';
   static const String liveSessions = '/live-sessions';
   static const String pathway = '/pathway';
   static const String confirmPay = '/payment';
@@ -82,6 +84,11 @@ class AppRouter {
         path: home,
         name: 'home',
         builder: (context, state) => const HomeScreen(),
+      ),
+      GoRoute(
+        path: community,
+        name: 'community',
+        builder: (context, state) => const CommunityScreen(),
       ),
       GoRoute(
         path: liveSessions,
