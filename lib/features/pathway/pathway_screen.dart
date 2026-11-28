@@ -121,7 +121,7 @@ class _ChoosePathwayScreenState extends State<ChoosePathwayScreen> {
                     widget.onContinue?.call(pathways[selectedIndex]);
 
                     if (widget.onContinue == null) {
-                      context.goNamed('payment');
+                      context.goNamed('assessment');
                       // ScaffoldMessenger.of(context).showSnackBar(
                       //   SnackBar(
                       //     content: Text(

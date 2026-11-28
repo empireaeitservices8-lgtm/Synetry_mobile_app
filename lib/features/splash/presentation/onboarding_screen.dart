@@ -37,33 +37,33 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         'Be part of a supportive community',
       ],
     ),
-    OnboardingStepModel(
-      title: 'Learn From\nTop Mentors',
-      bulletPoints: [
-        'Connect with industry leaders',
-        'One-on-one session guidance',
-        'Curated learning roadmaps',
-        'Real-world project feedback',
-      ],
-    ),
-    OnboardingStepModel(
-      title: 'Unlock Real\nCareer Opportunities',
-      bulletPoints: [
-        'Direct interview opportunities',
-        'Verified skill credentials',
-        'Personalized role matches',
-        'Accelerate your hiring journey',
-      ],
-    ),
-    OnboardingStepModel(
-      title: 'Track & Celebrate\nYour Growth',
-      bulletPoints: [
-        'Track milestone achievements',
-        'Showcase your live portfolio',
-        'Gain skill progress analytics',
-        'Collaborate with like-minded peers',
-      ],
-    ),
+    // OnboardingStepModel(
+    //   title: 'Learn From\nTop Mentors',
+    //   bulletPoints: [
+    //     'Connect with industry leaders',
+    //     'One-on-one session guidance',
+    //     'Curated learning roadmaps',
+    //     'Real-world project feedback',
+    //   ],
+    // ),
+    // OnboardingStepModel(
+    //   title: 'Unlock Real\nCareer Opportunities',
+    //   bulletPoints: [
+    //     'Direct interview opportunities',
+    //     'Verified skill credentials',
+    //     'Personalized role matches',
+    //     'Accelerate your hiring journey',
+    //   ],
+    // ),
+    // OnboardingStepModel(
+    //   title: 'Track & Celebrate\nYour Growth',
+    //   bulletPoints: [
+    //     'Track milestone achievements',
+    //     'Showcase your live portfolio',
+    //     'Gain skill progress analytics',
+    //     'Collaborate with like-minded peers',
+    //   ],
+    // ),
   ];
 
   @override

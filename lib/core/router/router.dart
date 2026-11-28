@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:synentry_app/features/assessment/presentation/assessment_report_screen.dart';
+import 'package:synentry_app/features/assessment/presentation/initial_assessment_screen.dart';
 
 import 'package:synentry_app/features/home/presentation/home_screen.dart';
+import 'package:synentry_app/features/pathway/journey_screen.dart';
 import 'package:synentry_app/features/splash/presentation/onboarding_screen.dart';
 import 'package:synentry_app/features/splash/presentation/otp_verification_screen.dart';
 import 'package:synentry_app/features/splash/presentation/phone_login_screen.dart';
