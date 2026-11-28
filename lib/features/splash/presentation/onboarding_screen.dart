@@ -9,10 +9,7 @@ class OnboardingStepModel {
   final String title;
   final List<String> bulletPoints;
 
-  const OnboardingStepModel({
-    required this.title,
-    required this.bulletPoints,
-  });
+  const OnboardingStepModel({required this.title, required this.bulletPoints});
 }
 
 class OnboardingScreen extends StatefulWidget {
@@ -82,7 +79,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOutCubic,
       );
     } else {
-      context.go(AppRouter.welcome);
+      context.go(AppRouter.pathway);
     }
   }
 
@@ -137,7 +134,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         children: [
           // 1. Full-bleed Top Illustration (starts from the very top under status bar)
           SizedBox(
-            height: illustrationHeight + (topPadding > 0 ? topPadding * 0.3 : 0),
+            height:
+                illustrationHeight + (topPadding > 0 ? topPadding * 0.3 : 0),
             width: double.infinity,
             child: Stack(
               fit: StackFit.expand,

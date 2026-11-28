@@ -1,5 +1,6 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:razorpay_flutter/razorpay_flutter.dart';
+import 'dart:math';
+
+import 'package:flutter/material.dart';
 
 class MembershipPaymentScreen extends StatefulWidget {
   const MembershipPaymentScreen({super.key});
@@ -11,92 +12,58 @@ class MembershipPaymentScreen extends StatefulWidget {
 
 class _MembershipPaymentScreenState extends State<MembershipPaymentScreen> {
   static const Color primary = Color(0xFF6735D5);
-  static const int membershipAmount = 34000;
+  static const int membershipAmount = 34000; // in paise (₹340)
 
-  static const String razorpayKey = 'rzp_test_YOUR_KEY_ID';
-
-  late Razorpay _razorpay;
   bool _isLoading = false;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _razorpay = Razorpay();
-
-    _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
-
-    _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
-
-    _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
-  }
-
-  void _handlePaymentSuccess(PaymentSuccessResponse response) {
-    if (!mounted) return;
-
-    // Send paymentId, orderId and signature to Django
-    // for server-side signature verification.
-    // Activate membership only after verification succeeds.
-
-    setState(() => _isLoading = false);
-
-    _showMessage(
-      'Payment completed! Verifying your membership...',
-      Colors.green,
-    );
-
-    debugPrint('Payment ID: ${response.paymentId}');
-    debugPrint('Order ID: ${response.orderId}');
-    debugPrint('Signature: ${response.signature}');
-  }
-
-  void _handlePaymentError(PaymentFailureResponse response) {
-    if (!mounted) return;
-
-    setState(() => _isLoading = false);
-
-    _showMessage(
-      response.message ?? 'Payment failed. Please try again.',
-      Colors.red,
-    );
-  }
-
-  void _handleExternalWallet(ExternalWalletResponse response) {
-    debugPrint('Wallet: ${response.walletName}');
-  }
 
   Future<void> _startPayment() async {
     if (_isLoading) return;
 
     setState(() => _isLoading = true);
 
-    try {
-      // Get a Razorpay order ID from your Django backend.
-      // final orderId = await widget.createOrder(membershipAmount);
+    // Show the dummy Razorpay-style payment bottom sheet
+    if (!mounted) return;
 
-      final options = {
-        'key': razorpayKey,
-        'amount': membershipAmount,
-        'currency': 'INR',
-        'name': 'Nammal',
-        'description': 'Nammal Membership Fee',
-        'order_id': 'orderId',
-        'theme': {'color': '#6735D5'},
-        'prefill': {
-          // Add logged-in user's details here.
-          'contact': '',
-          'email': '',
-        },
-      };
+    final result = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => _DummyRazorpaySheet(
+        amount: membershipAmount ~/ 100,
+        merchantName: 'Nammal',
+        description: 'Nammal Membership Fee',
+      ),
+    );
 
-      _razorpay.open(options);
-    } catch (e) {
-      if (!mounted) return;
+    if (!mounted) return;
 
-      setState(() => _isLoading = false);
+    setState(() => _isLoading = false);
 
-      _showMessage('Unable to initiate payment: $e', Colors.red);
+    if (result == true) {
+      _handlePaymentSuccess();
+    } else {
+      _handlePaymentError();
     }
+  }
+
+  void _handlePaymentSuccess() {
+    final paymentId = 'pay_dummy_${DateTime.now().millisecondsSinceEpoch}';
+    final orderId = 'order_dummy_${Random().nextInt(999999)}';
+
+    debugPrint('Payment ID: $paymentId');
+    debugPrint('Order ID: $orderId');
+
+    _showMessage(
+      'Payment completed! Verifying your membership...',
+      Colors.green,
+    );
+  }
+
+  void _handlePaymentError() {
+    _showMessage(
+      'Payment cancelled. Please try again.',
+      Colors.red,
+    );
   }
 
   void _showMessage(String message, Color color) {
@@ -107,12 +74,6 @@ class _MembershipPaymentScreenState extends State<MembershipPaymentScreen> {
         behavior: SnackBarBehavior.floating,
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    _razorpay.clear();
-    super.dispose();
   }
 
   Widget _benefit(IconData icon, String title, String subtitle) {
@@ -178,16 +139,16 @@ class _MembershipPaymentScreenState extends State<MembershipPaymentScreen> {
                         ),
                         borderRadius: BorderRadius.circular(22),
                       ),
-                      child: Column(
+                      child: const Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.workspace_premium,
                             color: Colors.white,
                             size: 42,
                           ),
-                          const SizedBox(height: 16),
-                          const Text(
+                          SizedBox(height: 16),
+                          Text(
                             'Become a Member',
                             style: TextStyle(
                               color: Colors.white,
@@ -195,16 +156,16 @@ class _MembershipPaymentScreenState extends State<MembershipPaymentScreen> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          const SizedBox(height: 8),
-                          const Text(
+                          SizedBox(height: 8),
+                          Text(
                             'Unlock membership benefits by completing your registration.',
                             style: TextStyle(
                               color: Colors.white70,
                               fontSize: 14,
                             ),
                           ),
-                          const SizedBox(height: 20),
-                          const Text(
+                          SizedBox(height: 20),
+                          Text(
                             '₹340',
                             style: TextStyle(
                               color: Colors.white,
@@ -212,7 +173,7 @@ class _MembershipPaymentScreenState extends State<MembershipPaymentScreen> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          const Text(
+                          Text(
                             'Membership fee',
                             style: TextStyle(
                               color: Colors.white70,
@@ -404,6 +365,571 @@ class _MembershipPaymentScreenState extends State<MembershipPaymentScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Dummy Razorpay-style payment bottom sheet
+// ---------------------------------------------------------------------------
+class _DummyRazorpaySheet extends StatefulWidget {
+  final int amount;
+  final String merchantName;
+  final String description;
+
+  const _DummyRazorpaySheet({
+    required this.amount,
+    required this.merchantName,
+    required this.description,
+  });
+
+  @override
+  State<_DummyRazorpaySheet> createState() => _DummyRazorpaySheetState();
+}
+
+class _DummyRazorpaySheetState extends State<_DummyRazorpaySheet> {
+  int _selectedMethod = 0; // 0 = UPI, 1 = Card, 2 = Net Banking
+  bool _isProcessing = false;
+
+  final _upiController = TextEditingController();
+  final _cardNumberController = TextEditingController();
+  final _expiryController = TextEditingController();
+  final _cvvController = TextEditingController();
+
+  @override
+  void dispose() {
+    _upiController.dispose();
+    _cardNumberController.dispose();
+    _expiryController.dispose();
+    _cvvController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _processPayment() async {
+    setState(() => _isProcessing = true);
+
+    // Simulate payment processing delay
+    await Future<void>.delayed(const Duration(seconds: 2));
+
+    if (!mounted) return;
+
+    setState(() => _isProcessing = false);
+
+    // Always succeed for dummy payment
+    Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.of(context).size.height * 0.85,
+      ),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Header
+          _buildHeader(),
+
+          // Scrollable content
+          Flexible(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 16),
+
+                  // Payment method tabs
+                  _buildPaymentMethodTabs(),
+
+                  const SizedBox(height: 20),
+
+                  // Payment method form
+                  if (_selectedMethod == 0) _buildUpiForm(),
+                  if (_selectedMethod == 1) _buildCardForm(),
+                  if (_selectedMethod == 2) _buildNetBankingForm(),
+
+                  const SizedBox(height: 24),
+
+                  // Pay button
+                  _buildPayButton(),
+
+                  const SizedBox(height: 16),
+
+                  // Powered by
+                  Center(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.lock_outline,
+                          size: 14,
+                          color: Colors.grey.shade500,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          'Secured by Razorpay (Demo)',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey.shade500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 16, 12, 16),
+      decoration: const BoxDecoration(
+        color: Color(0xFF072654),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              // Merchant info
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(
+                  Icons.workspace_premium,
+                  color: Color(0xFF072654),
+                  size: 22,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.merchantName,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(
+                      widget.description,
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.7),
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              // Close button
+              IconButton(
+                icon: const Icon(Icons.close, color: Colors.white),
+                onPressed: () => Navigator.of(context).pop(false),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          // Amount
+          Row(
+            children: [
+              const SizedBox(width: 52),
+              Text(
+                '₹${widget.amount}',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPaymentMethodTabs() {
+    const methods = [
+      {'icon': Icons.account_balance_wallet, 'label': 'UPI'},
+      {'icon': Icons.credit_card, 'label': 'Card'},
+      {'icon': Icons.account_balance, 'label': 'Net Banking'},
+    ];
+
+    return Row(
+      children: List.generate(methods.length, (index) {
+        final isSelected = _selectedMethod == index;
+        return Expanded(
+          child: GestureDetector(
+            onTap: () => setState(() => _selectedMethod = index),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: isSelected
+                        ? const Color(0xFF072654)
+                        : Colors.grey.shade200,
+                    width: isSelected ? 2.5 : 1,
+                  ),
+                ),
+              ),
+              child: Column(
+                children: [
+                  Icon(
+                    methods[index]['icon']! as IconData,
+                    size: 22,
+                    color: isSelected
+                        ? const Color(0xFF072654)
+                        : Colors.grey.shade400,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    methods[index]['label']! as String,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight:
+                          isSelected ? FontWeight.w600 : FontWeight.w400,
+                      color: isSelected
+                          ? const Color(0xFF072654)
+                          : Colors.grey.shade500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      }),
+    );
+  }
+
+  Widget _buildUpiForm() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'UPI ID',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+        ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: _upiController,
+          decoration: InputDecoration(
+            hintText: 'example@upi',
+            hintStyle: TextStyle(color: Colors.grey.shade400),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: Color(0xFF072654), width: 2),
+            ),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        // Quick UPI apps
+        const Text(
+          'Or pay using UPI apps',
+          style: TextStyle(fontSize: 13, color: Colors.grey),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            _buildUpiAppButton('GPay', Icons.g_mobiledata),
+            const SizedBox(width: 12),
+            _buildUpiAppButton('PhonePe', Icons.phone_android),
+            const SizedBox(width: 12),
+            _buildUpiAppButton('Paytm', Icons.payment),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildUpiAppButton(String name, IconData icon) {
+    return GestureDetector(
+      onTap: _processPayment,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey.shade300),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 20, color: const Color(0xFF072654)),
+            const SizedBox(width: 6),
+            Text(
+              name,
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCardForm() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Card Number',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+        ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: _cardNumberController,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(
+            hintText: '1234 5678 9012 3456',
+            hintStyle: TextStyle(color: Colors.grey.shade400),
+            prefixIcon: const Icon(Icons.credit_card),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: Color(0xFF072654), width: 2),
+            ),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Expiry',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: _expiryController,
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(
+                      hintText: 'MM/YY',
+                      hintStyle: TextStyle(color: Colors.grey.shade400),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.grey.shade300),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.grey.shade300),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(
+                          color: Color(0xFF072654),
+                          width: 2,
+                        ),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'CVV',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: _cvvController,
+                    keyboardType: TextInputType.number,
+                    obscureText: true,
+                    decoration: InputDecoration(
+                      hintText: '•••',
+                      hintStyle: TextStyle(color: Colors.grey.shade400),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.grey.shade300),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(color: Colors.grey.shade300),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: const BorderSide(
+                          color: Color(0xFF072654),
+                          width: 2,
+                        ),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildNetBankingForm() {
+    const banks = [
+      {'name': 'State Bank of India', 'code': 'SBI'},
+      {'name': 'HDFC Bank', 'code': 'HDFC'},
+      {'name': 'ICICI Bank', 'code': 'ICICI'},
+      {'name': 'Axis Bank', 'code': 'AXIS'},
+      {'name': 'Kotak Mahindra', 'code': 'KOTAK'},
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Select your bank',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+        ),
+        const SizedBox(height: 12),
+        ...banks.map((bank) {
+          return InkWell(
+            onTap: _processPayment,
+            borderRadius: BorderRadius.circular(10),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              margin: const EdgeInsets.only(bottom: 8),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey.shade200),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF1F5F9),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Center(
+                      child: Text(
+                        bank['code']!,
+                        style: const TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF072654),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Text(
+                    bank['name']!,
+                    style: const TextStyle(fontSize: 14),
+                  ),
+                  const Spacer(),
+                  Icon(
+                    Icons.chevron_right,
+                    color: Colors.grey.shade400,
+                    size: 20,
+                  ),
+                ],
+              ),
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  Widget _buildPayButton() {
+    return SizedBox(
+      width: double.infinity,
+      height: 54,
+      child: ElevatedButton(
+        onPressed: _isProcessing ? null : _processPayment,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF072654),
+          foregroundColor: Colors.white,
+          disabledBackgroundColor: const Color(0xFF072654).withValues(
+            alpha: 0.6,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          elevation: 0,
+        ),
+        child: _isProcessing
+            ? const SizedBox(
+                width: 22,
+                height: 22,
+                child: CircularProgressIndicator(
+                  color: Colors.white,
+                  strokeWidth: 2,
+                ),
+              )
+            : Text(
+                'Pay ₹${widget.amount}',
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
       ),
     );
   }

@@ -71,16 +71,6 @@ class AppRouter {
         name: 'payment',
         builder: (context, state) => const MembershipPaymentScreen(),
       ),
-      GoRoute(
-        path: pathway,
-        name: 'pathway',
-        builder: (context, state) => const ChoosePathwayScreen(),
-      ),
-      GoRoute(
-        path: confirmPay,
-        name: 'payment',
-        builder: (context, state) => const MembershipPaymentScreen(),
-      ),
     ],
   );
 }

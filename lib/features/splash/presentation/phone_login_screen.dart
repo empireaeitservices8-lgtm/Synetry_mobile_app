@@ -158,7 +158,7 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
                 child: ListView.separated(
                   shrinkWrap: true,
                   itemCount: _supportedCountries.length,
-                  separatorBuilder: (_, __) =>
+                  separatorBuilder: (_, _) =>
                       const Divider(height: 1, color: Color(0xFFF8FAFC)),
                   itemBuilder: (context, index) {
                     final country = _supportedCountries[index];
