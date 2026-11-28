@@ -99,6 +99,14 @@ class AppRouter {
         builder: (context, state) => const CommunityScreen(),
       ),
       GoRoute(
+        path: storyView,
+        name: 'storyView',
+        builder: (context, state) {
+          final index = state.extra as int?;
+          return StoryViewScreen(initialIndex: index ?? 0);
+        },
+      ),
+      GoRoute(
         path: profile,
         name: 'profile',
         builder: (context, state) => const ProfileScreen(),
