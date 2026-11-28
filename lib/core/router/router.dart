@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:synentry_app/features/splash/presentation/onboarding_screen.dart';
 import 'package:synentry_app/features/splash/presentation/otp_verification_screen.dart';
 import 'package:synentry_app/features/splash/presentation/phone_login_screen.dart';
 import 'package:synentry_app/features/splash/presentation/splash_screen.dart';
@@ -53,11 +54,11 @@ class AppRouter {
           return OtpVerificationScreen(phoneNumber: phoneNumber);
         },
       ),
-      // GoRoute(
-      //   path: onboarding,
-      //   name: 'onboarding',
-      //   builder: (context, state) => const OnboardingScreen(),
-      // ),
+      GoRoute(
+        path: onboarding,
+        name: 'onboarding',
+        builder: (context, state) => const OnboardingScreen(),
+      ),
     ],
   );
 }
