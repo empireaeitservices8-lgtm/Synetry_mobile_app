@@ -91,8 +91,8 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen>
   void _handleVerification() {
     if (_otp.length != _otpLength) return;
 
-    // Navigate to Onboarding Screen upon successful verification
-    context.go(AppRouter.onboarding);
+    // Navigate to Registration Screen upon successful verification
+    context.go(AppRouter.registration);
   }
 
   void _showHelpDialog() {
