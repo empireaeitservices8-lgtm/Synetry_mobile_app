@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:synentry_app/features/home/presentation/home_screen.dart';
 import 'package:synentry_app/features/splash/presentation/onboarding_screen.dart';
 import 'package:synentry_app/features/splash/presentation/otp_verification_screen.dart';
 import 'package:synentry_app/features/splash/presentation/phone_login_screen.dart';
+import 'package:synentry_app/features/splash/presentation/registration_screen.dart';
 import 'package:synentry_app/features/pathway/pathway_screen.dart';
 import 'package:synentry_app/features/pathway/payment_screen.dart';
 import 'package:synentry_app/features/splash/presentation/splash_screen.dart';
@@ -16,7 +18,9 @@ class AppRouter {
   static const String welcome = '/welcome';
   static const String phoneLogin = '/phone-login';
   static const String otpVerification = '/otp-verification';
+  static const String registration = '/registration';
   static const String onboarding = '/onboarding';
+  static const String home = '/home';
   static const String pathway = '/pathway';
   static const String confirmPay = '/payment';
 
@@ -57,9 +61,19 @@ class AppRouter {
         },
       ),
       GoRoute(
+        path: registration,
+        name: 'registration',
+        builder: (context, state) => const RegistrationScreen(),
+      ),
+      GoRoute(
         path: onboarding,
         name: 'onboarding',
         builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: home,
+        name: 'home',
+        builder: (context, state) => const HomeScreen(),
       ),
       GoRoute(
         path: pathway,
