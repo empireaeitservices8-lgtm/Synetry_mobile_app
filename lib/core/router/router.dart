@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:synentry_app/features/home/presentation/home_screen.dart';
+import 'package:synentry_app/features/sessions/presentation/live_sessions_screen.dart';
 import 'package:synentry_app/features/splash/presentation/onboarding_screen.dart';
 import 'package:synentry_app/features/splash/presentation/otp_verification_screen.dart';
 import 'package:synentry_app/features/splash/presentation/phone_login_screen.dart';
@@ -21,6 +22,7 @@ class AppRouter {
   static const String registration = '/registration';
   static const String onboarding = '/onboarding';
   static const String home = '/home';
+  static const String liveSessions = '/live-sessions';
   static const String pathway = '/pathway';
   static const String confirmPay = '/payment';
 
@@ -74,6 +76,11 @@ class AppRouter {
         path: home,
         name: 'home',
         builder: (context, state) => const HomeScreen(),
+      ),
+      GoRoute(
+        path: liveSessions,
+        name: 'liveSessions',
+        builder: (context, state) => const LiveSessionsScreen(),
       ),
       GoRoute(
         path: pathway,
