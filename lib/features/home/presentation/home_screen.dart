@@ -96,9 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         const SizedBox(height: 20),
 
                         // 2. Career Journey Card (Dark Navy)
-                        CareerJourneyCard(
-                          journey: _viewModel.journey,
-                        ),
+                        CareerJourneyCard(journey: _viewModel.journey),
 
                         const SizedBox(height: 18),
 
@@ -106,12 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         WeeklyFocusCard(
                           focus: _viewModel.weeklyFocus,
                           onContinue: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Continuing Session 2: Career Clarity'),
-                                duration: Duration(seconds: 2),
-                              ),
-                            );
+                            context.push(AppRouter.liveSessions);
                           },
                         ),
 
@@ -202,10 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
           decoration: BoxDecoration(
             color: Colors.white,
             shape: BoxShape.circle,
-            border: Border.all(
-              color: const Color(0xFFE2E8F0),
-              width: 1,
-            ),
+            border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.04),
