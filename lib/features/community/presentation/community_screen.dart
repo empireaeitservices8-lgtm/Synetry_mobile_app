@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/router.dart';
-import '../../home/models/home_model.dart';
+import '../../home/data/models/home_model.dart';
 import '../../home/widgets/home_bottom_nav_bar.dart';
 import '../viewmodels/community_viewmodel.dart';
 import '../widgets/community_filter_pills.dart';

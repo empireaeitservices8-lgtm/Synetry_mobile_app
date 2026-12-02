@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:synentry_app/core/router/router.dart';
-import 'package:synentry_app/features/home/models/home_model.dart';
+import 'package:synentry_app/features/home/data/models/home_model.dart';
 import 'package:synentry_app/features/home/widgets/home_bottom_nav_bar.dart';
 
 enum StepStatus { completed, inProgress, locked }
@@ -104,7 +104,10 @@ class JourneyScreen extends StatelessWidget {
           children: [
             Expanded(
               child: ListView.builder(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 20,
+                ),
                 itemCount: _defaultSteps.length,
                 itemBuilder: (context, index) {
                   final step = _defaultSteps[index];

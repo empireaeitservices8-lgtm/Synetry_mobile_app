@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
-import '../models/home_model.dart';
+
+import '../data/models/home_model.dart';
 
 class QuickAccessSection extends StatelessWidget {
   final List<QuickAccessItemModel> items;
   final ValueChanged<String>? onItemTap;
 
-  const QuickAccessSection({
-    super.key,
-    required this.items,
-    this.onItemTap,
-  });
+  const QuickAccessSection({super.key, required this.items, this.onItemTap});
 
   @override
   Widget build(BuildContext context) {
@@ -38,10 +35,7 @@ class _QuickAccessCard extends StatelessWidget {
   final QuickAccessItemModel item;
   final VoidCallback? onTap;
 
-  const _QuickAccessCard({
-    required this.item,
-    this.onTap,
-  });
+  const _QuickAccessCard({required this.item, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -76,11 +70,7 @@ class _QuickAccessCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Center(
-                    child: Icon(
-                      item.icon,
-                      size: 22,
-                      color: item.iconColor,
-                    ),
+                    child: Icon(item.icon, size: 22, color: item.iconColor),
                   ),
                 ),
 

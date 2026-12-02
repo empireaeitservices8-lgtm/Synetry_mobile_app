@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import '../models/home_model.dart';
+
+import '../data/models/home_model.dart';
 
 class CareerJourneyCard extends StatelessWidget {
   final CareerJourneyModel journey;
 
-  const CareerJourneyCard({
-    super.key,
-    required this.journey,
-  });
+  const CareerJourneyCard({super.key, required this.journey});
 
   @override
   Widget build(BuildContext context) {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/home_model.dart';
+
+import '../data/models/home_model.dart';
 
 class HomeViewModel extends ChangeNotifier {
   UserModel _user = const UserModel();

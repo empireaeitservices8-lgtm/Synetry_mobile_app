@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/home_model.dart';
+
+import '../data/models/home_model.dart';
 
 class HomeBottomNavBar extends StatelessWidget {
   final HomeNavigationTab currentTab;
@@ -19,12 +20,7 @@ class HomeBottomNavBar extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(
-          top: BorderSide(
-            color: Color(0xFFF1F5F9),
-            width: 1.2,
-          ),
-        ),
+        border: Border(top: BorderSide(color: Color(0xFFF1F5F9), width: 1.2)),
       ),
       child: SafeArea(
         top: false,
@@ -76,11 +72,7 @@ class HomeBottomNavBar extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              icon,
-              size: 24,
-              color: color,
-            ),
+            Icon(icon, size: 24, color: color),
             const SizedBox(height: 4),
             Text(
               label,

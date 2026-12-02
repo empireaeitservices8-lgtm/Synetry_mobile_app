@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
-import '../models/home_model.dart';
+
+import '../data/models/home_model.dart';
 
 class WeeklyFocusCard extends StatelessWidget {
   final WeeklyFocusModel focus;
   final VoidCallback? onContinue;
 
-  const WeeklyFocusCard({
-    super.key,
-    required this.focus,
-    this.onContinue,
-  });
+  const WeeklyFocusCard({super.key, required this.focus, this.onContinue});
 
   @override
   Widget build(BuildContext context) {
@@ -20,11 +17,7 @@ class WeeklyFocusCard extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF6E28E9),
-            Color(0xFF6727E1),
-            Color(0xFF5D1FD4),
-          ],
+          colors: [Color(0xFF6E28E9), Color(0xFF6727E1), Color(0xFF5D1FD4)],
         ),
         borderRadius: BorderRadius.circular(22),
         boxShadow: [

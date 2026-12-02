@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:synentry_app/core/router/router.dart';
 
-import '../models/home_model.dart';
+import '../data/models/home_model.dart';
 import '../viewmodels/home_viewmodel.dart';
 import '../widgets/career_journey_card.dart';
 import '../widgets/home_bottom_nav_bar.dart';

@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/router/router.dart';
-import '../../home/models/home_model.dart';
+import '../../home/data/models/home_model.dart';
 import '../../home/widgets/home_bottom_nav_bar.dart';
 import '../viewmodels/profile_viewmodel.dart';
 import '../widgets/profile_avatar_view.dart';
@@ -154,7 +154,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Expanded(
                   child: SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 12,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
